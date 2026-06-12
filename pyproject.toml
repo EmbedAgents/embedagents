@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "EmbedAgents"
+version = "0.1.0"
+description = "Meta-package for the EmbedAgents embedded-development tools for Claude Code. Installs the whole family; each tool also installs individually (embedagents-stm32, ...)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+keywords = ["embedded", "microcontroller", "claude", "claude-code", "stm32", "firmware", "agents"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Embedded Systems",
+]
+dependencies = [
+    "embedagents-stm32>=0.3",
+]
+
+[project.urls]
+Homepage = "https://github.com/EmbedAgents"
+"STM32 substrate" = "https://github.com/EmbedAgents/stm32-substrate"
+
+# Pure metadata distribution: no Python code of its own. The real packages
+# install into the shared PEP 420 `embedagents` namespace from their own
+# distributions (embedagents-stm32 today; embedagents-esp32 planned).
+[tool.setuptools]
+packages = []
